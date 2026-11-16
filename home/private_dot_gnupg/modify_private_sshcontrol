@@ -1,0 +1,23 @@
+#!/bin/sh
+# First output the managed block, this will happear as the first lines in the
+# sshcontrol file.
+cat <<'EOF'
+# BEGIN chezmoi
+# List of allowed ssh keys. Only keys present in this file are used in the SSH
+# protocol. Prepend the keygrip with an '!' mark to disable it.
+#
+# Managed by chezmoi: to edit this block, modify
+# private_dot_gnupg/modify_private_sshcontrol then run "chezmoi apply -v".
+9BB983A437E658B48FFAE8FB198393E393DB9323
+# END chezmoi
+EOF
+
+# Then read stdin (the old sshcontrol file) and skip the portion already managed
+# by this script (we do not know if the sshcontrol has already that block).
+awk '
+  /^# BEGIN chezmoi$/ { skip=1; next }
+  /^# END chezmoi$/   { skip=0; next }
+  skip { next }
+  /^[ \t]*!?9BB983A437E658B48FFAE8FB198393E393DB9323/ { next }
+  { print }
+'

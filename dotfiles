@@ -339,15 +339,6 @@ ed_module_clean() {
 
 }
 
-MODULES["gpg"]="install GnuPG configuration"
-ed_module_gpg() {
-  ed_install "pinentry-gnome3"
-
-  for file in "$REPO_PATH"/gnupg/* ; do
-    ed_make_symlink "$file" "$HOME/.gnupg/${file##*/}"
-  done
-}
-
 MODULES["neovim"]="install neovim configuration"
 ed_module_neovim() {
   local src_path dst_path

@@ -18,11 +18,8 @@
   - [dotfiles](#dotfiles)
   - [firefox](#firefox)
   - [font](#font)
-  - [git](#git)
-  - [gpg](#gpg)
   - [gtk](#gtk)
   - [icon](#icon)
-  - [packages](#packages)
   - [python](#python)
   - [thunar](#thunar)
   - [tlp](#tlp)
@@ -195,36 +192,6 @@ This module installs Hack font on the system, but it doesn't activate it.
 
 ---
 
-### git
-
-This module installs `git` and links the configuration. 
-
----
-
-### gpg
-
-I use GnuPG to manager my PGP keys. GnuPG have also an agent called `gpg-agent`, I use it also for SSH support.  There is some configuration because out-of-the-box Fedora uses `ssh-agent` and `gnome-keyring`.
-
-The GnuPG file configuration is located at `~/.gnupg/gpg.conf`, the agent configuration is located at `~/.gnupg/gpg-agent.conf`. This module installs them. 
-
-There is a default daemon enabled of `gpg-agent`, but I prefer to manage the daemon with `systemd --user`. Luckily GnuPG comes with default files for systemd, but they are not enabled.  This module enables them.
-
-The module also enables `gpg-agent` for SSH support.  It is necessary to specify the environment variable `SSH_AUTH_SOCK` to point to `gpg-agent` socket.  This line is already added in my custom `.bashrc` file:
-
-```bash
-export SSH_AUTH_SOCK="/run/user/$(id -u)/gnupg/S.gpg-agent. ssh"
-```
-
-I use Xfce as desktop environment.  There is only one problem: it auto starts `ssh-agent`. I don't want it, so I kill it every time Xfce is started.  This line is already added in my custom `.bash_profile` file:
-
-```bash
-pkill ssh-agent
-```
-
-This module also installs `pinentry-gtk`, because I don't like the default installed that uses ncurses.
-
----
-
 ### gtk
 
 This module just installs and activate Arc-Dark GTK theme.
@@ -234,24 +201,6 @@ This module just installs and activate Arc-Dark GTK theme.
 ### icon
 
 This module just installs and activate `papirus-icon-theme` icon theme.
-
----
-
-### packages
-
-This module adds RPM Fusion repository and install lots of application that I use and are not installed by default on Fedora.  They are: 
-
-* pass:  a command line password manager that uses `git` and `gpg`;
-* thunderbird: a graphical email client;
-* vlc: THE video player;
-* telegram-desktop: a Telegram client. 
-* ffmpeg: the swiss-knife tool for audio and video. 
-* gpxsee: a GUI to see GPX tracks on maps. 
-* ImageMagick: the must have to handle images.
-* hledger: a tool to manage accounting. 
-* syncthing: sync data between devices.
-* ShellCheck: linter for Bash scripts.
-* libheif-tools: tools to handle HEIC file images. 
 
 ---
 

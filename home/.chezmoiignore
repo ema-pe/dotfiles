@@ -1,2 +1,5 @@
 .config/nvim/lazy-lock.json
 .config/nvim/lazyvim.json
+{{ if not .gnupg }}
+.gnupg
+{{ end }}

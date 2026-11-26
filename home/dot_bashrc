@@ -9,6 +9,14 @@
 # Copyright (c) Emanuele Petriglia <inbox@emanuelepetriglia.com> 2018-2026
 # This file is lincensed under the MIT license.
 
+# Non-interactive shells (scripts, scp, rsync, ssh host command) may source this
+# file, so anything here can break their behavior. Before the check below, only
+# update PATH, and nothing else.
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
 # Bash settings {{{
 
 # Enable auto-completion feature.

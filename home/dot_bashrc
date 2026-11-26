@@ -36,8 +36,6 @@ else
     export EDITOR=vi
 fi
 
-export GRADLE_OPTS="-Dorg.gradle.daemon=false"
-
 # }}}
 
 # Small scripts {{{

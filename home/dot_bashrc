@@ -78,17 +78,39 @@ heic2jpg() {
 
 # scanned makes a PDF file look scanned using ImageMagick.
 scanned() {
-  local input output
+  local input output tmp
 
   input="$1"
   output="$2"
 
-  if [[ "$(command -v magick)" ]] ; then
-    # Thanks to: https://gist.github.com/andyrbell/25c8632e15d17c83a54602f6acde2724?permalink_comment_id=3302435#gistcomment-3302435
-    magick -density 130 "$input" -rotate 0.33 -attenuate 0.15 +noise Multiplicative -colorspace Gray "$output"
-  else
-    echo "This script requires ImageMagick." >&2
+  if ! command -v magick >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1; then
+    echo "This script requires ImageMagick and poppler-utils (pdftoppm)." >&2
+    return 1
   fi
+
+  if [[ "$input" -ef "$output" ]]; then
+    echo "Input and output must be different files." >&2
+    return 1
+  fi
+
+  tmp="$(mktemp -d)" || return 1
+
+  # First, split a multi page PDF to one PNG per page.
+  pdftoppm -r 130 -png "$input" "$tmp/page" || { rm -rf "$tmp"; return 1; }
+
+  # Apply scanner effect on each page.
+  # Thanks to: https://gist.github.com/andyrbell/25c8632e15d17c83a54602f6acde2724?permalink_comment_id=3302435#gistcomment-3302435
+  local f
+  for f in "$tmp"/page-*.png; do
+    magick "$f" -rotate 0.33 -attenuate 0.15 +noise Multiplicative \
+      -colorspace Gray "${f%.png}-scan.png" || { rm -rf "$tmp"; return 1; }
+  done
+
+  # Finally merge all pages into a single PDF.
+  magick "$tmp"/page-*-scan.png -units PixelsPerInch -density 130 \
+    -compress jpeg -quality 85 "pdf:$output"
+
+  rm -rf "$tmp"
 }
 
 # Convert a KML track file to GPX track.

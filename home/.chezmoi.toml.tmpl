@@ -1,7 +1,9 @@
 {{/* Common variables used at bootstrap. */}}
 {{- $desktop := promptBoolOnce . "desktop" "Is this a desktop environment" -}}
 {{- $gnupg := promptBoolOnce . "gnupg" "Install GnuPG configuration" false -}}
+{{- $installZotero := promptBoolOnce . "installZotero" "Install Zotero" false -}}
 
 [data]
     desktop = {{ $desktop }}
     gnupg = {{ $gnupg }}
+    installZotero = {{ $installZotero }}

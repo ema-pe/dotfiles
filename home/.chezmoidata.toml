@@ -1,0 +1,4 @@
+# This file contains custom variables that I can later use in my templates.
+
+[zotero]
+version = "11.0"

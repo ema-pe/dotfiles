@@ -1,0 +1,13 @@
+# This file allow chezmoi to automatically downloads file (and extract archives)
+# from Internet when running 'chezmoi apply'.
+#
+# See: https://www.chezmoi.io/user-guide/include-files-from-elsewhere/
+
+{{ if .installZotero }}
+[".local/opt/zotero"]
+    type = "archive"
+    url = "https://www.zotero.org/download/client/dl?channel=release&platform=linux-x86_64&version={{ .zotero.version }}"
+    format = "tar.xz"
+    exact = true
+    stripComponents = 1
+{{ end }}

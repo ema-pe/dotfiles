@@ -1,4 +1,8 @@
 {{- if .installZotero -}}
+# Managed by chezmoi: edit the template, not this file! You can find the
+# template with 'chezmoi source-path THIS_FILE'.
+#
+# This desktop entry is taken from the official Zotero archive (version 11.0).
 [Desktop Entry]
 Name=Zotero
 Exec="{{ .chezmoi.homeDir }}/.local/opt/zotero/zotero" -url %U
